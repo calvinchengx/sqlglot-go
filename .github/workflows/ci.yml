@@ -144,7 +144,7 @@ jobs:
       # -timeout leaves room for the last execution to finish and report.
       - name: a short fuzz for parser panics
         run: go test ./sqlglot/ -run=XXX -fuzz=FuzzParseOneNeverPanics -fuzztime=45s -timeout=10m
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         # The same cap the coverage step carries, for the same reason: the
         # analyser type-checks the whole package, and without a bound it was
         # killed here with no output at all -- four times before the coverage
@@ -188,7 +188,7 @@ jobs:
           python-version: "3.12"
       # uv, pinned to the release that wrote uv.lock: a newer uv could resolve
       # the same file differently, and the lock is the promise.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.1"
           enable-cache: true # the wheels are 20 MB apiece; the cache is the point
@@ -318,7 +318,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.1"
           enable-cache: true
